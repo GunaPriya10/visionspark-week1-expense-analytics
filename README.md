@@ -67,6 +67,7 @@ A labelled bar chart was generated using Matplotlib and saved as `category_expen
 - `TEST_REPORT.md` - Boundary testing results.
 - `PLAN.md` - Implementation plan.
 - `README.md` - Project documentation.
+- `requirements.txt` - List of required Python libraries.
 
 ## 7. Installation and Execution
 
@@ -79,7 +80,7 @@ A labelled bar chart was generated using Matplotlib and saved as `category_expen
 
 Open the VS Code terminal and execute:
 
-`python -m pip install pandas matplotlib`
+`python -m pip install pandas numpy matplotlib`
 
 ### Run the Main Program
 
