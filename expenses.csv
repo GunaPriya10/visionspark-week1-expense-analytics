@@ -1,0 +1,13 @@
+Transaction_ID,Category,Amount
+TXN001,Food,250
+TXN002,Travel,120
+TXN003,Stationery,80
+TXN004,Food,150
+TXN005,Travel,300
+TXN006,Stationery,120
+TXN007,Food,
+TXN008,Travel,200
+TXN009,Stationery,250
+TXN010,Food,120
+TXN011,Travel,150
+TXN005,Travel,300
