@@ -1,51 +1,43 @@
 
-import pandas as pd
+import numpy as np
+from sklearn.linear_model import LinearRegression
 
-# Function to validate expense data
-def validate_expenses(data):
+print("WEEK 3 - BOUNDARY TESTING")
 
-    if data.empty:
-        return "ERROR: The expense dataset is empty."
+# Test 1: Normal prediction
+X = np.array([[1], [2], [3], [4]], dtype=float)
+y = np.array([7, 9, 11, 13], dtype=float)
 
-    amounts = pd.to_numeric(data["Amount"], errors="coerce")
+model = LinearRegression()
+model.fit(X, y)
 
-    if amounts.isna().all():
-        return "ERROR: All expense amounts are missing."
+prediction = model.predict(np.array([[5]], dtype=float))
 
-    expected_categories = ["Food", "Travel", "Stationery"]
-
-    unexpected = set(data["Category"].dropna()) - set(expected_categories)
-
-    if unexpected:
-        return f"WARNING: Unexpected categories found: {unexpected}"
-
-    return "VALID: Expense data is acceptable."
+print("\nTEST 1: Normal prediction")
+print("Input: [[5]]")
+print("Actual prediction:", prediction)
+print("Expected prediction: approximately 15")
+print("Result:", "Passed" if abs(prediction[0] - 15) < 1e-6 else "Failed")
 
 
-# TEST CASE 1: Empty dataset
-empty_data = pd.DataFrame(columns=["Transaction_ID", "Category", "Amount"])
+# Test 2: Single observation
+single = model.predict(np.array([[6]], dtype=float))
 
-# TEST CASE 2: All amounts missing
-missing_data = pd.DataFrame({
-    "Transaction_ID": ["TXN101", "TXN102"],
-    "Category": ["Food", "Travel"],
-    "Amount": [None, None]
-})
+print("\nTEST 2: Single observation")
+print("Prediction:", single)
+print("Output shape:", single.shape)
+print("Expected shape: (1,)")
+print("Result:", "Passed" if single.shape == (1,) else "Failed")
 
-# TEST CASE 3: Unexpected category
-unexpected_data = pd.DataFrame({
-    "Transaction_ID": ["TXN103"],
-    "Category": ["Entertainment"],
-    "Amount": [200]
-})
 
-print("BOUNDARY TEST RESULTS")
+# Test 3: Empty input
+print("\nTEST 3: Empty input")
 
-print("\nTest 1 - Empty Dataset:")
-print(validate_expenses(empty_data))
-
-print("\nTest 2 - All Amounts Missing:")
-print(validate_expenses(missing_data))
-
-print("\nTest 3 - Unexpected Category:")
-print(validate_expenses(unexpected_data))
+try:
+    model.predict(np.empty((0, 1)))
+    print("Unexpectedly accepted empty input")
+    print("Result: Failed")
+except ValueError as error:
+    print("Empty input rejected correctly")
+    print("Error type:", type(error).__name__)
+    print("Result: Passed")

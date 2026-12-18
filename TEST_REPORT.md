@@ -1,42 +1,52 @@
 
-# Week 1 - Expense Analytics Test Report
+# Week 3 - Testing Report
 
-## Test Case 1: Normal Dataset
+## Test 1: Normal Regression Prediction
 
-- Input: expenses.csv
-- Expected behavior: Read 12 records, identify one duplicate and one missing amount.
-- Actual behavior: To be recorded from execution.
-- Result: Pending verification.
+**Input:** Training data follows y = 2x + 5.
 
-## Test Case 2: Empty Dataset
+**Expected Behaviour:** Input x = 5 should produce approximately 15.
 
-- Input: Empty expense table.
-- Expected behavior: Display an error message indicating that the dataset is empty.
-- Actual behavior: To be recorded from execution.
-- Result: Pending verification.
+**Actual Behaviour:** Refer to boundary_test_output.txt.
 
-## Test Case 3: All Amounts Missing
+**Result:** Recorded after execution.
 
-- Input: Dataset with all Amount values missing.
-- Expected behavior: Display an error message indicating that all expense amounts are missing.
-- Actual behavior: To be recorded from execution.
-- Result: Pending verification.
+## Test 2: Single Observation
 
-## Test Case 4: Unexpected Category
+**Input:** One new observation [[6]].
 
-- Input: Dataset containing the category Entertainment.
-- Expected behavior: Display a warning about the unexpected category.
-- Actual behavior: To be recorded from execution.
-- Result: Pending verification.
+**Expected Behaviour:** The model should return one prediction with shape (1,).
 
-## Conclusion
+**Actual Behaviour:** Refer to boundary_test_output.txt.
 
-The tests are designed to check normal data processing and boundary conditions. Results will be updated based on actual execution.
-## Conclusion
+**Result:** Recorded after execution.
 
-All three boundary tests were executed successfully.
-The program correctly identifies an empty dataset, missing
-amounts, and unexpected expense categories.
+## Test 3: Empty Input
 
-The test results confirm that the validation logic handles
-these boundary conditions as expected.
+**Input:** An array with zero observations and one feature.
+
+**Expected Behaviour:** The model should reject empty input with a ValueError.
+
+**Actual Behaviour:** Refer to boundary_test_output.txt.
+
+**Result:** Recorded after execution.
+
+## Test 4: Regression Comparison
+
+**Input:** Synthetic delivery dataset with 120 observations.
+
+**Expected Behaviour:** All three regressors should be evaluated using the same development split and five-fold cross-validation.
+
+**Actual Behaviour:** Refer to week3_comparison_output.txt.
+
+**Result:** Recorded after execution.
+
+## Test 5: Wine Classification
+
+**Input:** Built-in Wine dataset.
+
+**Expected Behaviour:** All classifiers should be evaluated using the same development split. Predictions must belong to the valid wine classes.
+
+**Actual Behaviour:** Refer to week3_comparison_output.txt.
+
+**Result:** Recorded after execution.

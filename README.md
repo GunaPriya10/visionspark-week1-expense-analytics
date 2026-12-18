@@ -1,134 +1,165 @@
-# Expense Data Cleaning and Exploratory Analysis
+
+# Week 3 - Supervised Prediction Comparison
 
 ## 1. Project Overview
 
-This project focuses on cleaning and analysing a fictional college club expense dataset using Python.
+This project compares supervised machine learning algorithms
+for regression and classification.
 
-The main objective is to identify duplicate transactions, handle missing expense amounts, calculate category-wise totals and visualize the results using a bar chart.
+The regression experiment predicts delivery time using a
+synthetic dataset.
 
-## 2. Technologies Used
+The classification experiment predicts wine categories
+using the built-in Wine dataset from scikit-learn.
 
-- Python
-- Pandas
+These are educational experiments and do not establish
+real-world deployment performance.
+
+## 2. Objectives
+
+- Reproduce the supplied Week 3 walkthrough.
+- Compare Dummy, Linear and Polynomial Regression.
+- Compare Logistic Regression, KNN and SVM.
+- Perform five-fold cross-validation.
+- Evaluate selected models on held-out test data.
+- Test normal and boundary input conditions.
+
+## 3. Dataset Information
+
+### Regression
+
+A synthetic dataset containing 120 observations.
+
+Features:
+- Distance in kilometers
+- Package weight in kilograms
+- Traffic level
+
+Target:
+- Estimated delivery time in minutes
+
+Data provenance: Generated locally using NumPy with a
+fixed random seed. No external dataset is used.
+
+### Classification
+
+Dataset: Built-in Wine dataset.
+
+Source: scikit-learn load_wine().
+
+Features: 13 numerical chemical measurements.
+
+Target: Three wine categories.
+
+Data provenance: Loaded directly from scikit-learn.
+No external file download is required.
+
+## 4. Algorithms Used
+
+### Regression
+- Dummy Regressor
+- Linear Regression
+- Polynomial Regression
+
+Evaluation metric: Mean Absolute Error (MAE).
+
+Lower MAE indicates smaller average prediction error.
+
+### Classification
+- Dummy Classifier
+- Logistic Regression
+- K-Nearest Neighbors
+- Support Vector Machine
+
+Evaluation metrics:
+- Accuracy
+- Macro F1 score
+
+## 5. Validation Method
+
+The data is divided into development and held-out test sets.
+
+Five-fold cross-validation is used on development data
+for model comparison.
+
+The selected model is fitted on all development rows
+and evaluated once on held-out test rows.
+
+The test data is not used for model selection.
+
+## 6. Dependencies
+
+- Python 3
 - NumPy
-- Matplotlib
+- scikit-learn
 
-## 3. Dataset Description
+Install using:
 
-The original dataset (`expenses.csv`) contains 12 fictional expense records across three categories:
+python -m pip install -r requirements.txt
 
-- Food
-- Travel
-- Stationery
+## 7. Environment Setup
 
-The dataset includes:
-- One missing expense amount.
-- One accidental duplicate transaction.
-- Two different transactions with the same expense amount.
+Create virtual environment:
 
-## 4. Data Cleaning Process
+python -m venv .venv
 
-The following operations were performed:
+Activate on Windows:
 
-1. Loaded the original CSV using Pandas.
-2. Inspected the dataset and identified missing values.
-3. Converted the Amount column into numeric format.
-4. Identified duplicate transactions using Transaction_ID.
-5. Removed the accidental duplicate while preserving valid transactions.
-6. Replaced the missing amount with the median of the available amounts after duplicate removal.
-7. Saved the cleaned dataset as `clean.csv`.
+.venv\Scripts\Activate.ps1
 
-The median was selected because it is less sensitive to unusually high or low values.
+Install dependencies:
 
-Imputed amounts are estimates and should not be considered verified accounting values.
+python -m pip install -r requirements.txt
 
-## 5. Analysis and Visualization
+## 8. Execution Order
 
-Category-wise expense totals were calculated using Pandas groupby.
+Run the following commands:
 
-The results are:
+python lesson.py
 
-| Category | Total Amount |
-|---|---:|
-| Food | 670 |
-| Travel | 770 |
-| Stationery | 450 |
+python supervised_comparison.py
 
-A labelled bar chart was generated using Matplotlib and saved as `category_expenses.png`.
+python prediction_contract.py
 
-## 6. Project Files
+python week3_comparison.py
 
-- `expenses.csv` - Original expense dataset.
-- `clean.csv` - Cleaned expense dataset.
-- `expense_analysis.py` - Main Python source code.
-- `boundary_tests.py` - Boundary testing code.
-- `category_totals.csv` - Category-wise expense totals.
-- `category_expenses.png` - Generated bar chart.
-- `TEST_REPORT.md` - Boundary testing results.
-- `PLAN.md` - Implementation plan.
-- `README.md` - Project documentation.
-- `requirements.txt` - List of required Python libraries.
+python boundary_tests.py
 
-## 7. Installation and Execution
+## 9. Output Files
 
-### Prerequisites
+All generated text outputs are saved in the outputs folder.
 
-- Python 3 installed.
-- VS Code installed.
+The screenshots folder contains execution evidence.
 
-### Install Required Libraries
+## 10. Key Observations
 
-Open the VS Code terminal and execute:
+1. Regression predicts numerical values, whereas
+   classification predicts discrete categories.
 
-`python -m pip install pandas numpy matplotlib`
+2. Polynomial regression provides a more flexible model
+   than ordinary linear regression, but additional
+   complexity does not guarantee better validation results.
 
-### Run the Main Program
+3. Feature scaling is included in the classification
+   pipelines for Logistic Regression, KNN and SVM.
 
-Execute:
+4. The held-out test set provides a separate evaluation
+   after model selection.
 
-`python expense_analysis.py`
+## 11. Limitations
 
-### Run Boundary Tests
+The delivery dataset is synthetic and does not represent
+actual store deliveries.
 
-Execute:
+The Wine dataset is a small benchmark dataset and does
+not represent all possible wine samples.
 
-`python boundary_tests.py`
+Results depend on the dataset, split and model settings.
 
-### Generated Outputs
+## 12. Reproducibility
 
-After successful execution, the following files will be available in the project folder:
+Fixed random seeds are used to make the experiments
+repeatable.
 
-- clean.csv
-- category_totals.csv
-- category_expenses.png
-
-## 8. Testing
-
-Three boundary cases were tested:
-
-1. Empty dataset - Correctly displayed an error message.
-2. All expense amounts missing - Correctly displayed an error message.
-3. Unexpected category - Correctly displayed a warning.
-
-All three boundary tests produced the expected outputs.
-
-## 9. Observations
-
-- One accidental duplicate transaction was identified and removed.
-- One missing expense amount was identified and replaced using the median.
-- The final cleaned dataset contains 11 records.
-- Travel has the highest total expense among the three categories.
-- Stationery has the lowest total expense.
-
-## 10. Limitations
-
-- The dataset contains only fictional and limited expense records.
-- The missing amount is imputed using the median and is not an actual verified expense.
-- Only three predefined expense categories are expected.
-- The analysis does not represent real financial transactions.
-
-## 11. Conclusion
-
-This project demonstrates basic data preprocessing, missing-value handling, duplicate detection, exploratory data analysis and data visualization using Python.
-
-The project also includes boundary testing and documentation to support reproducibility.
+All datasets and generation instructions are included
+in the source code.
