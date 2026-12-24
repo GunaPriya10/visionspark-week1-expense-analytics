@@ -1,52 +1,105 @@
 
-# Week 3 - Testing Report
+# Week 4 - Test Report
 
-## Test 1: Normal Regression Prediction
+## Test Case 1: Dataset Loading
 
-**Input:** Training data follows y = 2x + 5.
+Input: Built-in Wine dataset.
 
-**Expected Behaviour:** Input x = 5 should produce approximately 15.
+Expected: Dataset contains valid feature and target arrays.
 
-**Actual Behaviour:** Refer to boundary_test_output.txt.
+Actual: To be recorded after execution.
 
-**Result:** Recorded after execution.
+Result: 
+1. DATASET INFORMATION
+Dataset: Wine
+Features: 13
+Total samples: 178
+Classes: ['class_0' 'class_1' 'class_2']
 
-## Test 2: Single Observation
+2. DATA SPLIT
+Development samples: 142
+Test samples: 36
 
-**Input:** One new observation [[6]].
+## Test Case 2: Decision Tree Depth Comparison
 
-**Expected Behaviour:** The model should return one prediction with shape (1,).
+Input: Tree depths 1, 3 and 5.
 
-**Actual Behaviour:** Refer to boundary_test_output.txt.
+Expected: Training and validation Macro F1 scores are calculated.
 
-**Result:** Recorded after execution.
+Actual: To be recorded after execution.
 
-## Test 3: Empty Input
+Result: 
+DEPTH COMPARISON
+Depth: 1 | Training F1: 0.522 | Validation F1: 0.503
+Depth: 3 | Training F1: 0.997 | Validation F1: 0.927
+Depth: 5 | Training F1: 1.0 | Validation F1: 0.92
 
-**Input:** An array with zero observations and one feature.
+## Test Case 3: Grid Search
 
-**Expected Behaviour:** The model should reject empty input with a ValueError.
+Input: Different maximum depths and minimum leaf sizes.
 
-**Actual Behaviour:** Refer to boundary_test_output.txt.
+Expected: Best configuration is selected using five-fold cross-validation.
 
-**Result:** Recorded after execution.
+Actual: To be recorded after execution.
 
-## Test 4: Regression Comparison
+Result: 
+GRID SEARCH
+Best Parameters: {'max_depth': 3, 'min_samples_leaf': 2}
+Best Validation Macro F1: 0.933
 
-**Input:** Synthetic delivery dataset with 120 observations.
+## Test Case 4: Confusion Matrix
 
-**Expected Behaviour:** All three regressors should be evaluated using the same development split and five-fold cross-validation.
+Input: Predictions on held-out Wine test data.
 
-**Actual Behaviour:** Refer to week3_comparison_output.txt.
+Expected: Confusion matrix total equals the number of test samples.
 
-**Result:** Recorded after execution.
+Actual: To be recorded after execution.
 
-## Test 5: Wine Classification
+Result: Confusion Matrix:
+Class order: [np.str_('class_0'), np.str_('class_1'), np.str_('class_2')]
+[[12  0  0]
+ [ 0 14  0]
+ [ 0  0 10]]
 
-**Input:** Built-in Wine dataset.
+## Test Case 5: Single Input Prediction
 
-**Expected Behaviour:** All classifiers should be evaluated using the same development split. Predictions must belong to the valid wine classes.
+Input: One test observation.
 
-**Actual Behaviour:** Refer to week3_comparison_output.txt.
+Expected: One valid class prediction.
 
-**Result:** Recorded after execution.
+Actual: To be recorded after execution.
+
+Result: Single input prediction shape: (1,)
+Single input prediction: [0]
+Single input test: PASSED
+
+## Test Case 6: Empty Input
+
+Input: Empty feature array.
+
+Expected: Model raises a ValueError.
+
+Actual: To be recorded after execution.
+
+Result: Empty input test: EXPECTED ERROR
+Error: Found array with 0 sample(s) (shape=(0, 13)) while a minimum of 1 is required by DecisionTreeClassifier.
+
+## Test Case 7: Regression Metrics
+
+Input:
+Actual: [12, 18, 24, 30]
+Predicted: [10, 20, 22, 34]
+
+Expected:
+MAE = 2.5
+RMSE = approximately 2.646
+R2 = approximately 0.8444
+
+Actual: To be recorded after execution.
+
+Result: REGRESSION METRICS
+Actual values: [12. 18. 24. 30.]
+Predicted values: [10. 20. 22. 34.]
+MAE: 2.5
+RMSE: 2.6457513110645907
+R2: 0.8444444444444444

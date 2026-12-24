@@ -1,165 +1,77 @@
 
-# Week 3 - Supervised Prediction Comparison
+# Week 4 - Evaluation and Decision Tree
 
-## 1. Project Overview
+## Project Overview
 
-This project compares supervised machine learning algorithms
-for regression and classification.
+This project evaluates Decision Tree classification using the built-in Wine dataset. Different tree depths and leaf-size configurations are compared to understand model complexity and generalization.
 
-The regression experiment predicts delivery time using a
-synthetic dataset.
+## Objectives
 
-The classification experiment predicts wine categories
-using the built-in Wine dataset from scikit-learn.
+- Compare decision trees with depths 1, 3 and 5.
+- Compare shallow and unrestricted trees.
+- Perform cross-validation and hyperparameter tuning.
+- Evaluate the selected model using a confusion matrix and Macro F1.
+- Analyze classification errors.
+- Calculate regression evaluation metrics.
+- Perform boundary testing.
 
-These are educational experiments and do not establish
-real-world deployment performance.
+## Dataset
 
-## 2. Objectives
+The Wine dataset is obtained from Scikit-learn's built-in datasets. No external dataset download is required.
 
-- Reproduce the supplied Week 3 walkthrough.
-- Compare Dummy, Linear and Polynomial Regression.
-- Compare Logistic Regression, KNN and SVM.
-- Perform five-fold cross-validation.
-- Evaluate selected models on held-out test data.
-- Test normal and boundary input conditions.
+## Technologies Used
 
-## 3. Dataset Information
-
-### Regression
-
-A synthetic dataset containing 120 observations.
-
-Features:
-- Distance in kilometers
-- Package weight in kilograms
-- Traffic level
-
-Target:
-- Estimated delivery time in minutes
-
-Data provenance: Generated locally using NumPy with a
-fixed random seed. No external dataset is used.
-
-### Classification
-
-Dataset: Built-in Wine dataset.
-
-Source: scikit-learn load_wine().
-
-Features: 13 numerical chemical measurements.
-
-Target: Three wine categories.
-
-Data provenance: Loaded directly from scikit-learn.
-No external file download is required.
-
-## 4. Algorithms Used
-
-### Regression
-- Dummy Regressor
-- Linear Regression
-- Polynomial Regression
-
-Evaluation metric: Mean Absolute Error (MAE).
-
-Lower MAE indicates smaller average prediction error.
-
-### Classification
-- Dummy Classifier
-- Logistic Regression
-- K-Nearest Neighbors
-- Support Vector Machine
-
-Evaluation metrics:
-- Accuracy
-- Macro F1 score
-
-## 5. Validation Method
-
-The data is divided into development and held-out test sets.
-
-Five-fold cross-validation is used on development data
-for model comparison.
-
-The selected model is fitted on all development rows
-and evaluated once on held-out test rows.
-
-The test data is not used for model selection.
-
-## 6. Dependencies
-
-- Python 3
+- Python
 - NumPy
-- scikit-learn
+- Scikit-learn
 
-Install using:
+## Project Files
 
-python -m pip install -r requirements.txt
+- lesson.py: Reproduces the Iris decision tree walkthrough.
+- metrics_workshop.py: Demonstrates classification and regression metrics.
+- tree_depth.py: Compares decision tree depths.
+- week4_decision_tree.py: Main independent experiment.
+- PLAN.md: Implementation plan.
+- TEST_REPORT.md: Testing documentation.
 
-## 7. Environment Setup
+## Environment Setup
 
-Create virtual environment:
+Create a virtual environment:
 
-python -m venv .venv
+    python -m venv .venv
 
-Activate on Windows:
+Activate it on Windows:
 
-.venv\Scripts\Activate.ps1
+    .venv\Scripts\activate
 
 Install dependencies:
 
-python -m pip install -r requirements.txt
+    python -m pip install -r requirements.txt
 
-## 8. Execution Order
+## Execution Order
 
-Run the following commands:
+Run these commands in the VS Code terminal:
 
-python lesson.py
+    python lesson.py
 
-python supervised_comparison.py
+    python metrics_workshop.py
 
-python prediction_contract.py
+    python tree_depth.py
 
-python week3_comparison.py
+    python week4_decision_tree.py
 
-python boundary_tests.py
+## Output Evidence
 
-## 9. Output Files
+The actual execution results are saved in the output text files generated using the commands in the submission instructions.
 
-All generated text outputs are saved in the outputs folder.
+## Model Evaluation
 
-The screenshots folder contains execution evidence.
+The project uses training scores, cross-validation Macro F1, confusion matrix, per-class precision and recall, and regression metrics.
 
-## 10. Key Observations
+## Observations and Limitations
 
-1. Regression predicts numerical values, whereas
-   classification predicts discrete categories.
+Decision tree depth affects model complexity. A shallow tree may underfit, while an unrestricted tree may overfit.
 
-2. Polynomial regression provides a more flexible model
-   than ordinary linear regression, but additional
-   complexity does not guarantee better validation results.
+The Wine dataset is a small built-in teaching dataset. Its results should not be treated as evidence of performance in a real-world deployment.
 
-3. Feature scaling is included in the classification
-   pipelines for Logistic Regression, KNN and SVM.
-
-4. The held-out test set provides a separate evaluation
-   after model selection.
-
-## 11. Limitations
-
-The delivery dataset is synthetic and does not represent
-actual store deliveries.
-
-The Wine dataset is a small benchmark dataset and does
-not represent all possible wine samples.
-
-Results depend on the dataset, split and model settings.
-
-## 12. Reproducibility
-
-Fixed random seeds are used to make the experiments
-repeatable.
-
-All datasets and generation instructions are included
-in the source code.
+The final test set is reserved for evaluation and is not used for hyperparameter tuning.
